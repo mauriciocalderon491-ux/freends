@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros Momentos Especiales</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* FONDO DE PANTALLA: Puedes cambiar esta imagen por la que quieras */
+      background: #0f051d url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 10px 100px;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 10px;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: #ff4081;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px rgba(255, 64, 129, 0.8);
+    }
+
+    p.subtitulo {
+      color: #f8bbd0;
+      font-size: 1rem;
+      margin-top: 5px;
+    }
+
+    /* CONTENEDOR CARRUSEL 3D */
+    .carrusel-3d-container {
+      width: 100%;
+      max-width: 1100px;
+      height: 400px;
+      position: relative;
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .carrusel-3d {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* TARJETAS CON REFLEJO */
+    .tarjeta {
+      position: absolute;
+      width: 240px;
+      height: 330px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 64, 129, 0.6);
+      background-color: #1a092b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+      transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.3s;
+      cursor: pointer;
+      -webkit-box-reflect: below 5px linear-gradient(transparent 65%, rgba(0, 0, 0, 0.35));
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* CAPA CON TEXTO Y FRASES (HOVER/TOCAR) */
+    .capa-texto {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(233, 30, 99, 0.9), rgba(15, 5, 29, 0.95));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .tarjeta:hover .capa-texto {
+      opacity: 1;
+    }
+
+    .capa-texto h3 {
+      font-size: 1.3rem;
+      color: #ffe0b2;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .capa-texto p.frase {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.4;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      padding-top: 10px;
+    }
+
+    /* CONTROLES FLECHAS */
+    .controles {
+      display: flex;
+      gap: 20px;
+      z-index: 10;
+      margin-top: 10px;
+    }
+
+    .btn-control {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.5);
+      color: #ff80ab;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+    }
+
+    .btn-control:hover {
+      background: #e91e63;
+      color: #fff;
+      border-color: #e91e63;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(233, 30, 99, 0.8);
+    }
+
+    /* BOTÓN MÚSICA */
+    #btnAudio {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 1000;
+      background-color: #e91e63;
+      color: white;
+      border: 2px solid #ffffff;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(233, 30, 99, 0.6);
+      transition: transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #btnAudio:hover {
+      transform: scale(1.08);
+      background-color: #c2185b;
+    }
+
+    @media (max-width: 600px) {
+      .tarjeta {
+        width: 190px;
+        height: 270px;
+      }
+      .carrusel-3d-container {
+        height: 320px;
+      }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- TITULO PRINCIPAL -->
+    <h1>💖 Nuestra Galería Especial 💖</h1>
+    <p class="subtitulo">Desliza las fotos y toca la imagen central para ver la frase</p>
+  </header>
+
+  <div class="carrusel-3d-container">
+    <div class="carrusel-3d" id="carrusel">
+
+      <!-- ======================================================== -->
+      <!--      CAMBIA AQUÍ TUS FOTOS, TÍTULOS Y FRASES             -->
+      <!-- ======================================================== -->
+
+      <!-- FOTO 1 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(0)">
+        <img src="f10.png" alt="Foto 1">
+        <div class="capa-texto">
+          <h3>Un Gran Inicio</h3>
+          <p class="frase">"Un amigo verdadero no es quien te ahorra los tropiezos, sino quien te sostiene la mano cuando te caes."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 2 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(1)">
+        <img src="f9.png" alt="Foto 2">
+        <div class="capa-texto">
+          <h3>Complicidad</h3>
+          <p class="frase">"No sé qué vieron mis ojos en ti, pero desde que te miraron por primera vez, no han querido mirar a nadie más."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 3 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(2)">
+        <img src="f8.png" alt="Foto 3">
+        <div class="capa-texto">
+          <h3>Momentos Únicos</h3>
+          <p class="frase">"La verdadera amistad no se trata de quién vino primero, sino de quién llegó y nunca se fue."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 4 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(3)">
+        <img src="f7.png" alt="Foto 4">
+        <div class="capa-texto">
+          <h3>Risas Compartidas</h3>
+          <p class="frase">"Si volviera a vivir mi vida, te buscaría muchísimo antes para poder amarte durante más tiempo.</p>
+        </div>
+      </div>
+
+      <!-- FOTO 5 (FOTO CENTRAL AL INICIAR) -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(4)">
+        <img src="f1.png" alt="Foto 5">
+        <div class="capa-texto">
+          <h3>Incondicional</h3>
+          <p class="frase">"Eres esa bonita costumbre que no quiero perder jamás y el detalle que hace perfecto mi día."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 6 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(5)">
+        <img src="f6.png" alt="Foto 6">
+        <div class="capa-texto">
+          <h3>Luz Única</h3>
+          <p class="frase">"Gracias por estar en las buenas, en las malas y en todas las locuras que se nos ocurren en el camino."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 7 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(6)">
+        <img src="f5.png" alt="Foto 7">
+        <div class="capa-texto">
+          <h3>Abrazos Cálidos</h3>
+          <p class="frase">"Tu sonrisa tiene el poder mágico de iluminar hasta mi día más oscuro y devolverme la paz.</p>
+        </div>
+      </div>
+
+      <!-- FOTO 8 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(7)">
+        <img src="f4.png" alt="Foto 8">
+        <div class="capa-texto">
+          <h3>Destino</h3>
+          <p class="frase">"Hay personas que no necesitan llevar tu misma sangre para convertirse en parte de tu familia."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 9 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(8)">
+        <img src="f3.png" alt="Foto 9">
+        <div class="capa-texto">
+          <h3>Agradecimiento</h3>
+          <p class="frase">"No solo me gustas por cómo eres, sino por la persona en la que me convierto cuando estoy a tu lado."</p>
+        </div>
+      </div>
+
+      <!-- FOTO 10 -->
+      <div class="tarjeta" onclick="seleccionarTarjeta(9)">
+        <img src="f2.png" alt="Foto 10">
+        <div class="capa-texto">
+          <h3>Por Siempre</h3>
+          <p class="frase">"Caminar en la oscuridad con un buen amigo al lado siempre es mejor que caminar solo en la luz."</p>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <div class="controles">
+    <button class="btn-control" onclick="moverIzquierda()">❮</button>
+    <button class="btn-control" onclick="moverDerecha()">❯</button>
+  </div>
+
+  <!-- BOTÓN DE MÚSICA -->
+  <button id="btnAudio" onclick="toggleAudio()">
+    <span id="iconoAudio">🎵</span> <span id="textoAudio">Reproducir Música</span>
+  </button>
+
+  <!-- ARCHIVO DE MÚSICA -->
+  <audio id="musicaFondo" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const tarjetas = document.querySelectorAll('.tarjeta');
+    let indiceActivo = 4; // Comienza centrado en la Foto 5
+
+    function actualizarCarrusel() {
+      tarjetas.forEach((tarjeta, index) => {
+        const offset = index - indiceActivo;
+        
+        if (offset === 0) {
+          tarjeta.style.transform = `translateX(0px) translateZ(190px) rotateY(0deg)`;
+          tarjeta.style.opacity = '1';
+          tarjeta.style.zIndex = '10';
+          tarjeta.style.borderColor = '#ff4081';
+          tarjeta.style.boxShadow = '0 0 25px rgba(255, 64, 129, 0.6)';
+        } else if (offset === -1) {
+          tarjeta.style.transform = `translateX(-160px) translateZ(10px) rotateY(35deg)`;
+          tarjeta.style.opacity = '0.85';
+          tarjeta.style.zIndex = '8';
+          tarjeta.style.borderColor = 'rgba(255, 64, 129, 0.5)';
+        } else if (offset === 1) {
+          tarjeta.style.transform = `translateX(160px) translateZ(10px) rotateY(-35deg)`;
+          tarjeta.style.opacity = '0.85';
+          tarjeta.style.zIndex = '8';
+          tarjeta.style.borderColor = 'rgba(255, 64, 129, 0.5)';
+        } else if (offset === -2) {
+          tarjeta.style.transform = `translateX(-290px) translateZ(-110px) rotateY(50deg)`;
+          tarjeta.style.opacity = '0.5';
+          tarjeta.style.zIndex = '5';
+        } else if (offset === 2) {
+          tarjeta.style.transform = `translateX(290px) translateZ(-110px) rotateY(-50deg)`;
+          tarjeta.style.opacity = '0.5';
+          tarjeta.style.zIndex = '5';
+        } else if (offset < -2) {
+          tarjeta.style.transform = `translateX(-380px) translateZ(-200px) rotateY(60deg)`;
+          tarjeta.style.opacity = '0';
+          tarjeta.style.zIndex = '1';
+        } else if (offset > 2) {
+          tarjeta.style.transform = `translateX(380px) translateZ(-200px) rotateY(-60deg)`;
+          tarjeta.style.opacity = '0';
+          tarjeta.style.zIndex = '1';
+        }
+      });
+    }
+
+    function moverDerecha() {
+      if (indiceActivo < tarjetas.length - 1) {
+        indiceActivo++;
+        actualizarCarrusel();
+      }
+    }
+
+    function moverIzquierda() {
+      if (indiceActivo > 0) {
+        indiceActivo--;
+        actualizarCarrusel();
+      }
+    }
+
+    function seleccionarTarjeta(index) {
+      indiceActivo = index;
+      actualizarCarrusel();
+    }
+
+    actualizarCarrusel();
+
+    function toggleAudio() {
+      const audio = document.getElementById('musicaFondo');
+      const texto = document.getElementById('textoAudio');
+      const icono = document.getElementById('iconoAudio');
+
+      if (audio.paused) {
+        audio.play();
+        texto.textContent = "Pausar Música";
+        icono.textContent = "🔊";
+      } else {
+        audio.pause();
+        texto.textContent = "Reproducir Música";
+        icono.textContent = "🎵";
+      }
+    }
+  </script>
+
+</body>
+</html>
